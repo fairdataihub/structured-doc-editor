@@ -22,6 +22,8 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # The secrets can be in the prd environment, as for posters-science, or in the repository.
+    environment: prd
 
     env:
       DOCKER_BUILDKIT: 1
