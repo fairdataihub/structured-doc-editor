@@ -16,13 +16,32 @@ pnpm dev           # http://localhost:3000
 
 The app opens on the upload step and has one page per step:
 
-1. `/import`: upload a PDF. Upload isn't connected to the backend yet, so the NIH and NSF samples in
-   `public/samples/import/` open instead.
+1. `/import`: upload a PDF. It goes to the [DMP Bridge API](https://github.com/fairdataihub/dmpbridge),
+   and the page shows its progress until the plan is extracted. The NIH and NSF samples in
+   `public/samples/import/` are already extracted and open at once.
 2. `/import/structure`: review the title, sections, questions and answers.
 3. `/import/metadata`: review the dataset metadata (RDA).
 4. `/import/export`: copy or download the full DMP as JSON.
 
 The plan is saved as a draft in the browser while you edit, so a refresh keeps your work.
+
+## Extraction
+
+The browser sends the PDF to this app's own server (`server/api/jobs/`), which passes it on to the
+DMP Bridge API and passes the answers back. To try it on your computer, run the API first: in the
+dmpbridge repository, with Ollama running, `docker compose up -d --build` (it listens on port 8000).
+
+Settings, as environment variables:
+
+| Variable                      | What it is                                                       | Default                 |
+| ----------------------------- | ---------------------------------------------------------------- | ----------------------- |
+| `NUXT_DMPBRIDGE_API`          | Where this app's server finds the DMP Bridge API                 | `http://localhost:8000` |
+| `NUXT_PUBLIC_EXTRACTION_SITE` | Where the browser sends PDFs: a site that runs this app's server | this same site          |
+| `NUXT_CORS_ORIGINS`           | Other sites whose pages may send PDFs here, comma-separated      | none                    |
+
+With two copies of the app, as DMP Chef does: the copy next to the API sets `NUXT_DMPBRIDGE_API` and
+`NUXT_CORS_ORIGINS` (the Vercel site's address), and the Vercel copy sets
+`NUXT_PUBLIC_EXTRACTION_SITE` to the other copy's address, so PDFs don't pass through Vercel.
 
 ## Project layout
 
@@ -33,6 +52,8 @@ app/
   composables/useDmpImport.ts    the store: plan, undo, draft
   utils/dmpNarrative.ts          narrative JSON in and out
   utils/dmpMetadata.ts           metadata fields
+  utils/dmpExtraction.ts         upload a PDF and wait for its extraction
+server/api/jobs/                 passes uploads and status checks on to the DMP Bridge API
 shared/types/dmpImport.ts        types
 public/samples/import/           sample extraction JSON
 ```
