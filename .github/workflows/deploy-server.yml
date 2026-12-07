@@ -1,0 +1,59 @@
+# Deploys the second copy of the app (the one next to the DMP Bridge API) to the gateway VM with
+# Kamal, the way dmpchef-website deploys. The Vercel site is deployed by Vercel itself.
+#
+# Repository secrets (from Doppler):
+#   KAMAL_REGISTRY_LOGIN_SERVER, KAMAL_REGISTRY_USERNAME, KAMAL_REGISTRY_PASSWORD  image registry
+#   KAMAL_SERVER_IP, SSH_PRIVATE_KEY                                              the VM
+#   KAMAL_APP_NAME, KAMAL_APP_DOMAIN                                              container name, domain
+#   NUXT_DMPBRIDGE_API   the DMP Bridge API's Tailscale address, e.g. http://100.x.x.x:17888
+#   NUXT_CORS_ORIGINS    the Vercel site's address
+name: Deploy to the server
+
+# One deploy at a time; a newer one cancels the one in progress.
+concurrency:
+  group: server-deploy
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      DOCKER_BUILDKIT: 1
+      KAMAL_REGISTRY_LOGIN_SERVER: ${{ secrets.KAMAL_REGISTRY_LOGIN_SERVER }}
+      KAMAL_REGISTRY_USERNAME: ${{ secrets.KAMAL_REGISTRY_USERNAME }}
+      KAMAL_REGISTRY_PASSWORD: ${{ secrets.KAMAL_REGISTRY_PASSWORD }}
+      KAMAL_SERVER_IP: ${{ secrets.KAMAL_SERVER_IP }}
+      KAMAL_APP_NAME: ${{ secrets.KAMAL_APP_NAME }}
+      KAMAL_APP_DOMAIN: ${{ secrets.KAMAL_APP_DOMAIN }}
+      NUXT_DMPBRIDGE_API: ${{ secrets.NUXT_DMPBRIDGE_API }}
+      NUXT_CORS_ORIGINS: ${{ secrets.NUXT_CORS_ORIGINS }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.3.1
+
+      # 2.7.0 works with the kamal-proxy already on the VM (v0.9.2), which the other apps share:
+      # a newer Kamal could ask for that proxy to be restarted.
+      - run: gem install kamal -v 2.7.0
+
+      - uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - uses: docker/setup-buildx-action@v3
+
+      # A deploy stopped halfway leaves a lock behind.
+      - run: kamal lock release
+
+      # Logs in to the registry, builds and pushes the image, then starts it on the VM behind
+      # kamal-proxy once /up answers.
+      - run: kamal setup

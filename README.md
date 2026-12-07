@@ -43,6 +43,19 @@ With two copies of the app, as DMP Chef does: the copy next to the API sets `NUX
 `NUXT_CORS_ORIGINS` (the Vercel site's address), and the Vercel copy sets
 `NUXT_PUBLIC_EXTRACTION_SITE` to the other copy's address, so PDFs don't pass through Vercel.
 
+## Deploy
+
+There are two copies of the app, as for DMP Chef:
+
+- **Vercel** deploys `main` on its own. Set `NUXT_PUBLIC_EXTRACTION_SITE` there to the second
+  copy's address.
+- **The gateway VM** (next to the DMP Chef site, on Tailscale) runs the second copy, which passes PDFs
+  on to the API. [`.github/workflows/deploy-server.yml`](.github/workflows/deploy-server.yml)
+  deploys it with Kamal ([`config/deploy.yml`](config/deploy.yml)) on a push to `main` or by hand
+  from the Actions tab. The secrets it needs are listed at the top of the workflow.
+
+`GET /up` answers `{"status":"ok"}` once the app runs; Kamal waits for it before switching over.
+
 ## Project layout
 
 ```text
