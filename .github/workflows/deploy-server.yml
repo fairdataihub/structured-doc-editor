@@ -41,7 +41,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.3.1
+          ruby-version: "3.3"
 
       # 2.7.0 works with the kamal-proxy already on the VM (v0.9.2), which the other apps share:
       # a newer Kamal could ask for that proxy to be restarted.
