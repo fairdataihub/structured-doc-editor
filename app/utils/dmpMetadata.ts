@@ -63,14 +63,15 @@ export const DATASET_FIELDS: ImportMetaField<RdaDataset>[] = [
   {
     id: "type",
     label: "Type",
+    // Lowercase, as the extraction writes them; the select shows them capitalized.
     options: [
-      "Dataset",
-      "Software",
-      "Text",
-      "Image",
-      "Audiovisual",
-      "Model",
-      "Other",
+      "dataset",
+      "software",
+      "text",
+      "image",
+      "audiovisual",
+      "model",
+      "other",
     ],
     get: (d) => d.type,
     set: (d, v) => (d.type = v),

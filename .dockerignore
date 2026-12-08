@@ -1,0 +1,5 @@
+.git
+.nuxt
+.output
+node_modules
+WORK_NOTES.md

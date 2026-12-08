@@ -10,6 +10,20 @@ export default defineNuxtConfig({
     "/": { redirect: "/import" },
   },
 
+  // Each one can be set with the environment variable in brackets.
+  runtimeConfig: {
+    // Server only: where this app's server finds the DMP Bridge API (NUXT_DMPBRIDGE_API).
+    dmpbridgeApi: "http://localhost:8000",
+    // Other sites whose pages may send uploads here, comma-separated, e.g. the Vercel site
+    // (NUXT_CORS_ORIGINS). Empty: only this site's own pages.
+    corsOrigins: "",
+    public: {
+      // Where the browser sends a PDF: a site that runs this app's server
+      // (NUXT_PUBLIC_EXTRACTION_SITE). Empty: this same site.
+      extractionSite: "",
+    },
+  },
+
   modules: ["@nuxt/ui", "@nuxt/eslint"],
   // UI fonts are self-hosted by Nuxt Fonts (bundled with Nuxt UI).
   fonts: {

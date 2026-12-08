@@ -1,0 +1,51 @@
+# Kamal: deploys the second copy of the app, the one the Vercel site sends PDFs to, to the gateway
+# VM, next to the DMP Chef site. That VM is on Tailscale, so this copy's server can reach the
+# DMP Bridge API on the GPU server. The values come from the environment; see
+# .github/workflows/deploy-server.yml for the list.
+
+service: <%= ENV["KAMAL_APP_NAME"] %>
+image: <%= ENV["KAMAL_APP_NAME"] %>
+
+servers:
+  web:
+    hosts:
+      - <%= ENV["KAMAL_SERVER_IP"] %>
+
+ssh:
+  user: azureuser
+
+# The VM's kamal-proxy, shared with the other apps there, gets the HTTPS certificate and sends
+# this domain to the app.
+proxy:
+  ssl: true
+  host: <%= ENV["KAMAL_APP_DOMAIN"] %>
+  app_port: 3000
+  forward_headers: true
+  # A large PDF on a slow connection takes a while to arrive.
+  response_timeout: 120
+  healthcheck:
+    path: /up
+    timeout: 60
+  # The API takes PDFs up to 20 MB.
+  buffering:
+    requests: true
+    responses: true
+    max_request_body: 25_000_000
+
+registry:
+  server: <%= ENV["KAMAL_REGISTRY_LOGIN_SERVER"] %>
+  username: <%= ENV["KAMAL_REGISTRY_USERNAME"] %>
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64
+
+env:
+  clear:
+    NODE_ENV: production
+  secret:
+    # The DMP Bridge API's Tailscale address, e.g. http://100.x.x.x:17888
+    - NUXT_DMPBRIDGE_API
+    # The Vercel site's address, so its pages may send PDFs here
+    - NUXT_CORS_ORIGINS

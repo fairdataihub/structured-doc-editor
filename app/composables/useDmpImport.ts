@@ -32,7 +32,7 @@ const SAMPLES = {
 
 export type ImportSampleKey = keyof typeof SAMPLES;
 
-// Demo: extraction isn't connected yet, so a sample looks like it is being extracted for a moment.
+// A sample is already extracted, so it only looks like it is being extracted for a moment.
 const FAKE_EXTRACTION_MS = 1800;
 
 interface Snapshot {
@@ -577,7 +577,7 @@ const allCollapsed = computed(
     sections.value.every((section) => collapsed.has(section.id)),
 );
 
-/** Demo: only the two samples can be used, as if they had just been extracted. */
+/** A sample plan, as if it had just been extracted. */
 async function loadSample(key: ImportSampleKey) {
   const base = `/samples/import/${key}`;
 
@@ -587,14 +587,33 @@ async function loadSample(key: ImportSampleKey) {
     new Promise((resolve) => setTimeout(resolve, FAKE_EXTRACTION_MS)),
   ]);
 
-  const imported = narrativeFromJson(narrative);
   const metadata = normalizeRdaNulls(extracted);
+
+  // The samples name nobody, so their datasets get a placeholder creator.
+  fillDemoCreators(metadata);
+  openPlan(narrative, metadata, `the ${SAMPLES[key].label} sample`);
+}
+
+/** The plan the extraction service read from the user's PDF. */
+function loadExtraction(
+  result: ExtractionJson & RdaDocument,
+  fileName: string,
+) {
+  openPlan(result, normalizeRdaNulls({ dmp: result.dmp }), fileName);
+}
+
+/** Starts editing an extracted plan; `source` names where it came from. */
+function openPlan(
+  narrative: ExtractionJson,
+  metadata: RdaDocument,
+  source: string,
+) {
+  const imported = narrativeFromJson(narrative);
 
   Object.assign(plan, imported.plan);
   sections.value = imported.sections;
   original = clone(imported);
   downloadUrl.value = narrative.narrative.download_url ?? "";
-  fillDemoCreators(metadata);
   rda.value = metadata;
   history.value = [];
   selected.value = { kind: "plan" };
@@ -607,7 +626,7 @@ async function loadSample(key: ImportSampleKey) {
   pristine = planText();
   saveDraft();
   announce(
-    `Extracted ${imported.sections.length} sections from the ${SAMPLES[key].label} sample. Check them and fix anything that's wrong.`,
+    `Extracted ${imported.sections.length} sections from ${source}. Check them and fix anything that's wrong.`,
   );
 }
 
@@ -651,6 +670,7 @@ export function useDmpImport() {
     hasChanges,
     jsonCollapsed,
     jsonMetaOpened,
+    loadExtraction,
     loadSample,
     loaded,
     locate,
