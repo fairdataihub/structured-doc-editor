@@ -33,22 +33,22 @@ dmpbridge repository, with Ollama running, `docker compose up -d --build` (it li
 
 Settings, as environment variables:
 
-| Variable                      | What it is                                                       | Default                 |
-| ----------------------------- | ---------------------------------------------------------------- | ----------------------- |
-| `NUXT_DMPBRIDGE_API`          | Where this app's server finds the DMP Bridge API                 | `http://localhost:8000` |
-| `NUXT_PUBLIC_EXTRACTION_SITE` | Where the browser sends PDFs: a site that runs this app's server | this same site          |
-| `NUXT_CORS_ORIGINS`           | Other sites whose pages may send PDFs here, comma-separated      | none                    |
+| Variable                      | What it is                                                       | Default                         |
+| ----------------------------- | ---------------------------------------------------------------- | ------------------------------- |
+| `NUXT_DMPBRIDGE_API`          | Where this app's server finds the DMP Bridge API                 | `http://localhost:8000`         |
+| `NUXT_PUBLIC_EXTRACTION_SITE` | Where the browser sends PDFs: a site that runs this app's server | `https://dmpbridge.dmpchef.org` |
+| `NUXT_CORS_ORIGINS`           | Other sites whose pages may send PDFs here, comma-separated      | none                            |
 
 With two copies of the app, as DMP Chef does: the copy next to the API sets `NUXT_DMPBRIDGE_API` and
-`NUXT_CORS_ORIGINS` (the Vercel site's address), and the Vercel copy sets
-`NUXT_PUBLIC_EXTRACTION_SITE` to the other copy's address, so PDFs don't pass through Vercel.
+`NUXT_CORS_ORIGINS` (the Vercel site's address), and every other copy sends PDFs to it by default, so
+PDFs don't pass through Vercel. To work against an API on your own machine, put
+`NUXT_PUBLIC_EXTRACTION_SITE=` (empty) in `.env`.
 
 ## Deploy
 
 There are two copies of the app, as for DMP Chef:
 
-- **Vercel** deploys `main` on its own. Set `NUXT_PUBLIC_EXTRACTION_SITE` there to the second
-  copy's address.
+- **Vercel** deploys `main` on its own. It sends PDFs to the second copy, so it needs no settings.
 - **The gateway VM** (next to the DMP Chef site, on Tailscale) runs the second copy, which passes PDFs
   on to the API. [`.github/workflows/deploy-server.yml`](.github/workflows/deploy-server.yml)
   deploys it with Kamal ([`config/deploy.yml`](config/deploy.yml)) on a push to `main` or by hand

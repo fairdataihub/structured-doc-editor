@@ -18,9 +18,10 @@ export default defineNuxtConfig({
     // (NUXT_CORS_ORIGINS). Empty: only this site's own pages.
     corsOrigins: "",
     public: {
-      // Where the browser sends a PDF: a site that runs this app's server
-      // (NUXT_PUBLIC_EXTRACTION_SITE). Empty: this same site.
-      extractionSite: "",
+      // Where the browser sends a PDF: the copy of this app next to the DMP Bridge API, as DMP Chef
+      // does with dev.dmpchef.org. NUXT_PUBLIC_EXTRACTION_SITE overrides it; empty means this
+      // same site, e.g. for local work against an API on localhost.
+      extractionSite: "https://dmpbridge.dmpchef.org",
     },
   },
 
