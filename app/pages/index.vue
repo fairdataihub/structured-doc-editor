@@ -34,6 +34,15 @@ const STEP_CARDS = [
     text: "Copy or download the full plan, ready to import and keep building on instead of starting over.",
   },
 ] as const;
+
+// The same steps as items for UTimeline: "Step N", the title, the text and the icon.
+const TIMELINE_ITEMS = STEP_CARDS.map((card, i) => ({
+  date: `Step ${i + 1}`,
+  title: `${card.lead} ${card.rest}`,
+  description: card.text,
+  icon: card.icon,
+  value: i,
+}));
 </script>
 
 <template>
@@ -80,8 +89,14 @@ const STEP_CARDS = [
           every grant proposal, but the formats and requirements imposed by each
           funder keep evolving, and no two funders’ PDFs are structured the same
           way. DMP Bridge is an open-source (MIT License), Python-based pipeline
-          that converts any DMP PDF, regardless of funder format, into the DMP
-          Tool JSON format, unlocking the ability to import, edit, and continue
+          that converts any DMP PDF, regardless of funder format, into the
+          <ULink
+            to="https://dmptool.org/"
+            target="_blank"
+            class="text-primary font-medium underline underline-offset-4"
+            >DMP Tool<span class="sr-only"> (opens in a new tab)</span></ULink
+          >
+          JSON format, unlocking the ability to import, edit, and continue
           expanding existing DMPs rather than starting from scratch. You can
           learn more about the project at
           <ULink
@@ -119,36 +134,34 @@ const STEP_CARDS = [
 
       <section
         aria-labelledby="home-steps"
-        class="mx-auto max-w-6xl px-6 pb-24"
+        class="mx-auto max-w-3xl px-6 pb-24"
       >
         <h2 id="home-steps" class="sr-only">How it works</h2>
 
-        <ol class="grid gap-4 md:grid-cols-2">
-          <li
-            v-for="(card, i) in STEP_CARDS"
-            :key="card.lead"
-            class="border-default bg-default flex gap-4 rounded-xl border p-6"
-          >
-            <span
-              class="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
-            >
-              <UIcon :name="card.icon" class="size-5" aria-hidden="true" />
-            </span>
+        <p class="text-highlighted mb-6 text-center text-base font-medium">
+          DMP Bridge helps you transform your static DMP into a
+          machine-actionable one in 4 steps:
+        </p>
 
-            <div class="flex flex-col gap-1.5">
-              <p class="text-toned text-xs font-medium tracking-wide uppercase">
-                Step {{ i + 1 }}
-              </p>
-
-              <h3 class="text-highlighted font-semibold">
-                <span class="text-primary">{{ card.lead }}</span>
-                {{ card.rest }}
-              </h3>
-
-              <p class="text-toned text-sm leading-relaxed">{{ card.text }}</p>
-            </div>
-          </li>
-        </ol>
+        <!-- The steps on a Nuxt UI timeline, in its own style. Its value is the last step, so
+             every icon shows in navy; all text uses the dark greys that pass WCAG AA. -->
+        <UTimeline
+          :items="TIMELINE_ITEMS"
+          :default-value="TIMELINE_ITEMS.length - 1"
+          color="primary"
+          size="lg"
+          class="mx-auto max-w-2xl"
+          :ui="{
+            wrapper: 'pb-8',
+            date: 'text-toned text-xs font-medium tracking-wide uppercase',
+            title: 'text-highlighted mt-0.5 text-base font-semibold',
+            description: 'text-toned mt-1 text-sm leading-relaxed',
+          }"
+        >
+          <template #title="{ item }">
+            <h3>{{ item.title }}</h3>
+          </template>
+        </UTimeline>
       </section>
     </main>
 
