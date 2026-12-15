@@ -14,7 +14,8 @@ pnpm dev           # http://localhost:3000
 
 ## How it works
 
-The app opens on the upload step and has one page per step:
+The start page (`/`) says what DMP Bridge is, and its Get started button opens the first of the
+four steps, one page each:
 
 1. `/import`: upload a PDF. It goes to the [DMP Bridge API](https://github.com/fairdataihub/dmpbridge),
    and the page shows its progress until the plan is extracted. The NIH and NSF samples in
@@ -60,6 +61,7 @@ There are two copies of the app, as for DMP Chef:
 
 ```text
 app/
+  pages/index.vue                the start page
   pages/import/                  the four steps
   components/import/             the components of each step
   composables/useDmpImport.ts    the store: plan, undo, draft

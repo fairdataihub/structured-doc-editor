@@ -78,8 +78,9 @@ async function goToStep(index: number) {
   <header
     class="border-default bg-default flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-5 py-2 min-[1100px]:grid min-[1100px]:grid-cols-[minmax(max-content,1fr)_minmax(0,56rem)_minmax(31rem,1fr)]"
   >
+    <!-- Back to the start page. The plan stays: it is kept as a draft, and the steps still open it. -->
     <NuxtLink
-      to="/import"
+      to="/"
       class="text-xl font-bold tracking-tight"
       aria-label="DMP Bridge, home"
     >
