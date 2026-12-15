@@ -5,11 +5,6 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   // The app runs in the browser only: drafts are kept in the browser's storage.
   ssr: false,
-  // There is no start page: the app opens on the upload step.
-  routeRules: {
-    "/": { redirect: "/import" },
-  },
-
   // Each one can be set with the environment variable in brackets.
   runtimeConfig: {
     // Server only: where this app's server finds the DMP Bridge API (NUXT_DMPBRIDGE_API).
