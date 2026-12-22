@@ -33,7 +33,7 @@ watch(
 </script>
 
 <template>
-  <div class="bg-muted flex h-dvh flex-col text-sm max-[1000px]:h-auto">
+  <div class="bg-default flex h-dvh flex-col text-sm max-[1000px]:h-auto">
     <a
       href="#import-main"
       class="focus:bg-default sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-md focus:p-2"

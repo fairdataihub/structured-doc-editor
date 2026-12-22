@@ -21,7 +21,8 @@ four steps, one page each:
    and the page shows its progress until the plan is extracted. The NIH and NSF samples in
    `public/samples/import/` are already extracted and open at once.
 2. `/import/structure`: review the title, sections, questions and answers.
-3. `/import/metadata`: review the dataset metadata (RDA).
+3. `/import/metadata`: review the metadata (RDA): the plan, contact, contributors, project and funding,
+   and research outputs (`dataset` in the JSON). `/preview/a` and `/preview/b` show two versions of this step on its own with made-up data.
 4. `/import/export`: copy or download the full DMP as JSON.
 
 The plan is saved as a draft in the browser while you edit, so a refresh keeps your work.

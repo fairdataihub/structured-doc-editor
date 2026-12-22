@@ -55,7 +55,8 @@ const collapsed = reactive(new Set<number>());
 const treeExpanded = ref<string[]>([]);
 const jsonCollapsed = reactive(new Set<string>());
 const jsonMetaOpened = reactive(new Set<string>());
-const metaOpen = ref<string[]>(["ds-0"]);
+// The metadata sections being edited, or with every input open, the unfolded ones.
+const metaOpen = reactive(new WeakSet<object>());
 
 let original: Snapshot | null = null;
 // The plan as it was imported, to tell whether anything has changed since.
@@ -621,7 +622,6 @@ function openPlan(
   jsonCollapsed.clear();
   jsonMetaOpened.clear();
   treeExpanded.value = imported.sections.map((s) => `s-${s.id}`);
-  metaOpen.value = ["ds-0"];
   loaded.value = true;
   pristine = planText();
   saveDraft();

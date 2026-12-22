@@ -1,0 +1,205 @@
+{
+  "dmp": {
+    "title": "Example data management plan",
+    "description": "This is example text. The description of the plan goes here, in a few sentences: what the project is about, what data it will produce, and how that data will be managed and shared.",
+    "language": "eng",
+    "ethical_issues_exist": "no",
+    "contact": {
+      "name": "Jane Doe",
+      "mbox": null,
+      "contact_id": [
+        {
+          "identifier": "https://orcid.org/0000-0002-1825-0097",
+          "type": "orcid"
+        }
+      ],
+      "affiliation": [
+        {
+          "name": "Example University",
+          "affiliation_id": {
+            "identifier": "https://ror.org/01234567890",
+            "type": "ror"
+          }
+        }
+      ]
+    },
+    "contributor": [
+      {
+        "name": "Jane Doe",
+        "contributor_id": [
+          {
+            "identifier": "https://orcid.org/0000-0002-1825-0097",
+            "type": "orcid"
+          }
+        ],
+        "affiliation": [
+          {
+            "name": "Example University",
+            "affiliation_id": {
+              "identifier": "https://ror.org/01234567890",
+              "type": "ror"
+            }
+          },
+          {
+            "name": "Example Institute",
+            "affiliation_id": {
+              "identifier": null,
+              "type": null
+            }
+          }
+        ],
+        "role": [
+          "https://credit.niso.org/contributor-roles/investigation/",
+          "https://credit.niso.org/contributor-roles/project-administration/"
+        ]
+      },
+      {
+        "name": "John Smith",
+        "contributor_id": [],
+        "affiliation": [
+          {
+            "name": "Example University",
+            "affiliation_id": {
+              "identifier": null,
+              "type": null
+            }
+          }
+        ],
+        "role": ["https://credit.niso.org/contributor-roles/data-curation/"]
+      }
+    ],
+    "project": [
+      {
+        "title": "Example research project",
+        "description": "This is example text. The abstract of the project goes here. It says what the project is about and what it wants to find out.",
+        "start": "2027-01-01",
+        "end": "2029-12-31",
+        "funding": [
+          {
+            "name": "Example Funder",
+            "funder_id": {
+              "identifier": null,
+              "type": null
+            },
+            "funding_status": "planned",
+            "grant_id": [
+              {
+                "identifier": "EX-0001",
+                "type": "other"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dataset": [
+      {
+        "title": "Example research output A",
+        "type": "dataset",
+        "description": "This is example text. A short description of the research output goes here.",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "dataset_id": {
+          "identifier": null,
+          "type": null
+        },
+        "creator": [
+          {
+            "name": "Jane Doe",
+            "affiliation": [
+              {
+                "name": "Example University"
+              }
+            ],
+            "creator_id": {
+              "identifier": "https://orcid.org/0000-0002-1825-0097",
+              "type": "orcid"
+            }
+          }
+        ],
+        "metadata": [
+          {
+            "description": "This is example text. How the research output will be documented goes here.",
+            "language": "eng",
+            "metadata_standard_id": []
+          }
+        ],
+        "distribution": [
+          {
+            "title": "Example research output A",
+            "byte_size": 2000000000,
+            "issued": "2029-06-30",
+            "data_access": "open",
+            "license": [
+              {
+                "license_ref": "https://spdx.org/licenses/CC-BY-4.0.html",
+                "start_date": "2029-06-30"
+              }
+            ],
+            "host": {
+              "title": "Example Repository",
+              "url": "https://repository.example.org",
+              "host_id": []
+            }
+          }
+        ]
+      },
+      {
+        "title": "Example research output B",
+        "type": null,
+        "description": "This is example text. The type of this research output is missing, to show how that looks.",
+        "personal_data": "yes",
+        "sensitive_data": "unknown",
+        "dataset_id": {
+          "identifier": null,
+          "type": null
+        },
+        "creator": [],
+        "metadata": [],
+        "distribution": [
+          {
+            "title": "Example research output B",
+            "byte_size": 500000000,
+            "issued": null,
+            "data_access": "shared",
+            "license": [],
+            "host": {
+              "title": "Example Repository",
+              "url": null,
+              "host_id": []
+            }
+          }
+        ]
+      }
+    ],
+    "related_identifier": [
+      {
+        "identifier": "https://example.org/related-article",
+        "type": "url",
+        "relation_type": "cites",
+        "resource_type": "article"
+      }
+    ]
+  },
+  "research_domain": {
+    "name": "Example research domain"
+  },
+  "research_facility": [
+    {
+      "name": "Example Field Station",
+      "type": "field_station",
+      "research_facility_identifier": {
+        "identifier": null,
+        "type": null
+      }
+    }
+  ],
+  "funding_opportunity": [
+    {
+      "opportunity_identifier": {
+        "identifier": "EX-27-001",
+        "type": "other"
+      }
+    }
+  ]
+}

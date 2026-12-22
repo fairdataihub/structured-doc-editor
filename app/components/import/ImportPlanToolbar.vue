@@ -14,7 +14,7 @@ const questionCount = computed(
 
 <template>
   <div
-    class="bg-muted sticky -top-4 z-10 -mx-5 -mt-4 mb-3 flex flex-wrap items-center gap-2 px-5 py-2 max-[1000px]:-mx-4"
+    class="bg-default sticky -top-4 z-10 -mx-5 -mt-4 mb-3 flex flex-wrap items-center gap-2 px-5 py-2 max-[1000px]:-mx-4"
     role="toolbar"
     aria-label="Plan tools"
   >
